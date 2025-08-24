@@ -1,0 +1,20 @@
+import React from 'react';
+
+
+export interface IControlsProps {
+   isTimerActive: boolean;
+   setIsTimerActive:React.Dispatch<React.SetStateAction<boolean>>
+}
+
+const Controls : React.FC<IControlsProps> = (props) => {
+    const{isTimerActive,setIsTimerActive}=props
+
+    return (
+        <>
+          <button onClick={()=>setIsTimerActive(true)}disabled={isTimerActive}>Play</button>
+            <button onClick={()=>setIsTimerActive(false)} disabled={!isTimerActive}>Pause</button>
+        </>
+    );
+};
+
+export default Controls ;
